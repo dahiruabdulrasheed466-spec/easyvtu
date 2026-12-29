@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyVTU - Register</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f2f5fb;
+ color:#17233b;
+}
+.container{
+ max-width:420px;
+ margin:45px auto;
+ padding:25px;
+ background:white;
+ border-radius:15px;
+ box-shadow:0 4px 20px #0001;
+}
+.logo{
+ text-align:center;
+ color:#0757d9;
+ font-size:30px;
+ font-weight:bold;
+}
+h2{text-align:center}
+p{text-align:center;color:#777}
+label{
+ display:block;
+ margin-top:17px;
+ font-weight:bold;
+ font-size:14px;
+}
+input{
+ width:100%;
+ padding:14px;
+ margin-top:8px;
+ border:1px solid #ddd;
+ border-radius:8px;
+ font-size:15px;
+}
+button{
+ width:100%;
+ padding:15px;
+ margin-top:22px;
+ background:#0757d9;
+ color:white;
+ border:0;
+ border-radius:8px;
+ font-size:16px;
+ font-weight:bold;
+}
+.notice{
+ background:#fff4d6;
+ color:#745300;
+ padding:12px;
+ border-radius:8px;
+ font-size:13px;
+ line-height:1.5;
+}
+a{color:#0757d9;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="logo">EasyVTU</div>
+
+<h2>Create Account</h2>
+<p>Join EasyVTU today!</p>
+
+<div class="notice">
+Preview only: account registration is not connected yet.
+Do not enter real personal information or passwords.
+</div>
+
+<form id="registerForm">
+
+<label>Full Name</label>
+<input type="text" placeholder="Enter your name" required>
+
+<label>Email Address</label>
+<input type="email" placeholder="Enter email address" required>
+
+<label>Phone Number</label>
+<input type="tel" placeholder="08012345678" required>
+
+<label>Password</label>
+<input type="password" placeholder="Create password" required>
+
+<label>Confirm Password</label>
+<input type="password" placeholder="Confirm password" required>
+
+<button type="submit">Create Account</button>
+
+</form>
+
+<p>Already have an account?
+<a href="login.html">Login</a>
+</p>
+
+<p><a href="index.html">Back to Home</a></p>
+
+</div>
+
+<script>
+document.getElementById("registerForm")
+.addEventListener("submit",function(e){
+ e.preventDefault();
+ alert("Registration is not available yet. Backend connection is coming soon.");
+});
+</script>
+
+</body>
+</html>
