@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electricity Payment - EasyVTU</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f1f5fb;
+      color: #172b4d;
+    }
+
+    .container {
+      max-width: 450px;
+      margin: 20px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px #00000012;
+    }
+
+    h2 {
+      text-align: center;
+      color: #0756c9;
+    }
+
+    .notice {
+      background: #fff3cd;
+      color: #765600;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd5e0;
+      border-radius: 8px;
+      font-size: 15px;
+      background: white;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 22px;
+      background: #0756c9;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #03439f;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 18px;
+      color: #0756c9;
+      text-decoration: none;
+    }
+
+    #result {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      background: #eaf3ff;
+      border-radius: 8px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Electricity Payment</h2>
+
+    <div class="notice">
+      DEMO MODE: No real payment or electricity token will be generated.
+    </div>
+
+    <form id="electricityForm">
+
+      <label for="provider">Electricity Provider</label>
+      <select id="provider" required>
+        <option value="">Select provider</option>
+        <option value="AEDC">AEDC - Abuja</option>
+        <option value="EKEDC">EKEDC - Eko</option>
+        <option value="IKEDC">IKEDC - Ikeja</option>
+        <option value="IBEDC">IBEDC - Ibadan</option>
+        <option value="KEDCO">KEDCO - Kano</option>
+        <option value="PHED">PHED - Port Harcourt</option>
+        <option value="BEDC">BEDC - Benin</option>
+        <option value="JED">JED - Jos</option>
+        <option value="KAEDCO">KAEDCO - Kaduna</option>
+        <option value="EEDC">EEDC - Enugu</option>
+      </select>
+
+      <label for="meterType">Meter Type</label>
+      <select id="meterType" required>
+        <option value="">Select meter type</option>
+        <option value="Prepaid">Prepaid</option>
+        <option value="Postpaid">Postpaid</option>
+      </select>
+
+      <label for="meterNumber">Meter Number</label>
+      <input
+        type="text"
+        id="meterNumber"
+        placeholder="Enter meter number"
+        inputmode="numeric"
+        pattern="[0-9]{6,20}"
+        minlength="6"
+        maxlength="20"
+        required
+      >
+
+      <label for="phone">Phone Number</label>
+      <input
+        type="tel"
+        id="phone"
+        placeholder="08012345678"
+        inputmode="numeric"
+        pattern="[0-9]{11}"
+        maxlength="11"
+        required
+      >
+
+      <label for="amount">Amount (₦)</label>
+      <input
+        type="number"
+        id="amount"
+        placeholder="Enter amount"
+        min="500"
+        max="100000"
+        required
+      >
+
+      <button type="submit">Preview Order</button>
+    </form>
+
+    <div id="result"></div>
+
+    <a class="back" href="dashboard.html">← Back to Dashboard</a>
+  </div>
+
+  <script>
+    document.getElementById("electricityForm")
+      .addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const provider = document.getElementById("provider").value;
+        const meterType = document.getElementById("meterType").value;
+        const meterNumber = document.getElementById("meterNumber").value;
+        const phone = document.getElementById("phone").value;
+        const amount = Number(document.getElementById("amount").value);
+
+        if (!/^[0-9]{6,20}$/.test(meterNumber)) {
+          alert("Enter a valid meter number.");
+          return;
+        }
+
+        if (!/^[0-9]{11}$/.test(phone)) {
+          alert("Enter an 11-digit phone number.");
+          return;
+        }
+
+        if (!Number.isFinite(amount) || amount < 500 || amount > 100000) {
+          alert("Enter an amount between ₦500 and ₦100,000.");
+          return;
+        }
+
+        const result = document.getElementById("result");
+
+        result.style.display = "block";
+        result.innerHTML = `
+          <h3>Order Preview</h3>
+          <strong>Provider:</strong> ${provider}<br>
+          <strong>Meter Type:</strong> ${meterType}<br>
+          <strong>Meter Number:</strong> ${meterNumber}<br>
+          <strong>Phone:</strong> ${phone}<br>
+          <strong>Amount:</strong> ₦${amount.toLocaleString("en-NG")}<br>
+          <hr>
+          <strong>Status:</strong> Demo Only<br>
+          <p>No payment has been made. No electricity token has been generated.</p>
+        `;
+      });
+  </script>
+</body>
+</html>
