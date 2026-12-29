@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EasyVTU Login</title>
+<style>
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f2f5fb;
+}
+.box{
+ max-width:400px;
+ margin:65px auto;
+ background:white;
+ padding:28px;
+ border-radius:15px;
+}
+h1{
+ text-align:center;
+ color:#0757d9;
+}
+h2{text-align:center}
+.notice{
+ background:#fff4d6;
+ padding:12px;
+ border-radius:8px;
+ font-size:13px;
+ line-height:1.5;
+}
+input{
+ width:100%;
+ padding:14px;
+ margin:12px 0;
+ border:1px solid #ddd;
+ border-radius:8px;
+ box-sizing:border-box;
+}
+button{
+ width:100%;
+ padding:14px;
+ background:#0757d9;
+ color:white;
+ border:0;
+ border-radius:8px;
+ font-weight:bold;
+}
+a{
+ color:#0757d9;
+ text-decoration:none;
+}
+p{text-align:center;color:#777}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h1>EasyVTU</h1>
+<h2>Welcome Back</h2>
+
+<div class="notice">
+Preview only. Login is not connected yet.
+Do not enter real account credentials.
+</div>
+
+<form id="loginForm">
+<input type="email" placeholder="Email address" required>
+<input type="password" placeholder="Password" required>
+<button type="submit">Login</button>
+</form>
+
+<p>New customer? <a href="register.html">Register</a></p>
+<p><a href="index.html">Back to Home</a></p>
+</div>
+
+<script>
+document.getElementById("loginForm")
+.addEventListener("submit",function(e){
+ e.preventDefault();
+ alert("Login backend is coming soon.");
+});
+</script>
+
+</body>
+</html>
