@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cable TV - EasyVTU</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f1f5fb;
+      color: #172b4d;
+    }
+
+    .container {
+      max-width: 450px;
+      margin: 20px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px #00000012;
+    }
+
+    h2 {
+      text-align: center;
+      color: #0756c9;
+    }
+
+    .notice {
+      background: #fff3cd;
+      color: #765600;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd5e0;
+      border-radius: 8px;
+      font-size: 15px;
+      background: white;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 22px;
+      background: #0756c9;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    #result {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      background: #eaf3ff;
+      border-radius: 8px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 18px;
+      color: #0756c9;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Cable TV Subscription</h2>
+
+    <div class="notice">
+      DEMO MODE: No real subscription or payment will be made.
+    </div>
+
+    <form id="cableForm">
+
+      <label for="provider">Cable TV Provider</label>
+      <select id="provider" required>
+        <option value="">Select provider</option>
+        <option value="DStv">DStv</option>
+        <option value="GOtv">GOtv</option>
+        <option value="StarTimes">StarTimes</option>
+      </select>
+
+      <label for="package">Subscription Package</label>
+      <select id="package" required>
+        <option value="">Select package</option>
+      </select>
+
+      <label for="smartcard">Smartcard / IUC Number</label>
+      <input
+        type="text"
+        id="smartcard"
+        placeholder="Enter smartcard number"
+        inputmode="numeric"
+        pattern="[0-9]{6,20}"
+        minlength="6"
+        maxlength="20"
+        required
+      >
+
+      <label for="phone">Phone Number</label>
+      <input
+        type="tel"
+        id="phone"
+        placeholder="08012345678"
+        inputmode="numeric"
+        pattern="[0-9]{11}"
+        maxlength="11"
+        required
+      >
+
+      <button type="submit">Preview Subscription</button>
+    </form>
+
+    <div id="result"></div>
+
+    <a class="back" href="dashboard.html">
+      ← Back to Dashboard
+    </a>
+  </div>
+
+  <script>
+    const plans = {
+      DStv: [
+        "Padi",
+        "Yanga",
+        "Confam",
+        "Compact",
+        "Premium"
+      ],
+      GOtv: [
+        "Smallie",
+        "Jinja",
+        "Jolli",
+        "Max",
+        "Supa"
+      ],
+      StarTimes: [
+        "Nova",
+        "Basic",
+        "Smart",
+        "Classic",
+        "Super"
+      ]
+    };
+
+    const provider = document.getElementById("provider");
+    const packageSelect = document.getElementById("package");
+
+    provider.addEventListener("change", function() {
+      packageSelect.innerHTML =
+        '<option value="">Select package</option>';
+
+      const selectedPlans = plans[this.value] || [];
+
+      selectedPlans.forEach(function(plan) {
+        const option = document.createElement("option");
+        option.value = plan;
+        option.textContent = plan;
+        packageSelect.appendChild(option);
+      });
+    });
+
+    document.getElementById("cableForm")
+      .addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const selectedProvider = provider.value;
+        const selectedPackage = packageSelect.value;
+        const smartcard = document.getElementById("smartcard").value;
+        const phone = document.getElementById("phone").value;
+
+        if (!/^[0-9]{6,20}$/.test(smartcard)) {
+          alert("Enter a valid smartcard or IUC number.");
+          return;
+        }
+
+        if (!/^[0-9]{11}$/.test(phone)) {
+          alert("Enter an 11-digit phone number.");
+          return;
+        }
+
+        const result = document.getElementById("result");
+
+        result.style.display = "block";
+        result.innerHTML = `
+          <h3>Subscription Preview</h3>
+          <strong>Provider:</strong> ${selectedProvider}<br>
+          <strong>Package:</strong> ${selectedPackage}<br>
+          <strong>Smartcard:</strong> ${smartcard}<br>
+          <strong>Phone:</strong> ${phone}<br>
+          <hr>
+          <strong>Status:</strong> Demo Only
+          <p>No payment has been made and no subscription has been activated.</p>
+        `;
+      });
+  </script>
+</body>
+</html>
