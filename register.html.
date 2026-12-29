@@ -2,119 +2,203 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EasyVTU - Register</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f2f5fb;
- color:#17233b;
-}
-.container{
- max-width:420px;
- margin:45px auto;
- padding:25px;
- background:white;
- border-radius:15px;
- box-shadow:0 4px 20px #0001;
-}
-.logo{
- text-align:center;
- color:#0757d9;
- font-size:30px;
- font-weight:bold;
-}
-h2{text-align:center}
-p{text-align:center;color:#777}
-label{
- display:block;
- margin-top:17px;
- font-weight:bold;
- font-size:14px;
-}
-input{
- width:100%;
- padding:14px;
- margin-top:8px;
- border:1px solid #ddd;
- border-radius:8px;
- font-size:15px;
-}
-button{
- width:100%;
- padding:15px;
- margin-top:22px;
- background:#0757d9;
- color:white;
- border:0;
- border-radius:8px;
- font-size:16px;
- font-weight:bold;
-}
-.notice{
- background:#fff4d6;
- color:#745300;
- padding:12px;
- border-radius:8px;
- font-size:13px;
- line-height:1.5;
-}
-a{color:#0757d9;text-decoration:none}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EasyVTU Registration</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5fb;
+      margin: 0;
+      padding: 20px;
+      color: #172b4d;
+    }
+
+    .container {
+      max-width: 420px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px #00000012;
+    }
+
+    h2 {
+      text-align: center;
+      color: #0756c9;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd5e0;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 22px;
+      background: #0756c9;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    #message {
+      margin-top: 15px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .login {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    a { color: #0756c9; }
+  </style>
 </head>
+
 <body>
+  <div class="container">
+    <h2>Create EasyVTU Account</h2>
 
-<div class="container">
+    <form id="registerForm">
 
-<div class="logo">EasyVTU</div>
+      <label for="fullName">Full Name</label>
+      <input
+        type="text"
+        id="fullName"
+        placeholder="Enter your full name"
+        required
+      >
 
-<h2>Create Account</h2>
-<p>Join EasyVTU today!</p>
+      <label for="email">Email Address</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="Enter your email"
+        required
+      >
 
-<div class="notice">
-Preview only: account registration is not connected yet.
-Do not enter real personal information or passwords.
-</div>
+      <label for="phone">Phone Number</label>
+      <input
+        type="tel"
+        id="phone"
+        placeholder="08012345678"
+        pattern="[0-9]{11}"
+        maxlength="11"
+        inputmode="numeric"
+        required
+      >
 
-<form id="registerForm">
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="Create a password"
+        minlength="6"
+        required
+      >
 
-<label>Full Name</label>
-<input type="text" placeholder="Enter your name" required>
+      <label for="confirmPassword">Confirm Password</label>
+      <input
+        type="password"
+        id="confirmPassword"
+        placeholder="Enter password again"
+        minlength="6"
+        required
+      >
 
-<label>Email Address</label>
-<input type="email" placeholder="Enter email address" required>
+      <button type="submit" id="registerButton">
+        Create Account
+      </button>
 
-<label>Phone Number</label>
-<input type="tel" placeholder="08012345678" required>
+      <p id="message" role="status"></p>
+    </form>
 
-<label>Password</label>
-<input type="password" placeholder="Create password" required>
+    <div class="login">
+      Already have an account?
+      <a href="login.html">Login here</a>
+    </div>
+  </div>
 
-<label>Confirm Password</label>
-<input type="password" placeholder="Confirm password" required>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
 
-<button type="submit">Create Account</button>
+  <script>
+    const form = document.getElementById("registerForm");
+    const message = document.getElementById("message");
+    const button = document.getElementById("registerButton");
 
-</form>
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
 
-<p>Already have an account?
-<a href="login.html">Login</a>
-</p>
+      const fullName = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword =
+        document.getElementById("confirmPassword").value;
 
-<p><a href="index.html">Back to Home</a></p>
+      if (!/^[0-9]{11}$/.test(phone)) {
+        message.textContent = "Enter a valid 11-digit phone number.";
+        return;
+      }
 
-</div>
+      if (password !== confirmPassword) {
+        message.textContent = "Your passwords do not match.";
+        return;
+      }
 
-<script>
-document.getElementById("registerForm")
-.addEventListener("submit",function(e){
- e.preventDefault();
- alert("Registration is not available yet. Backend connection is coming soon.");
-});
-</script>
+      button.disabled = true;
+      button.textContent = "Creating account...";
+      message.textContent = "";
 
+      try {
+        const { data, error } = await supabaseClient.auth.signUp({
+          email: email,
+          password: password,
+          options: {
+            data: {
+              full_name: fullName,
+              phone: phone
+            }
+          }
+        });
+
+        if (error) throw error;
+
+        if (data.session) {
+          message.textContent =
+            "Account created successfully! You can now log in.";
+        } else {
+          message.textContent =
+            "Registration submitted! Check your email for a confirmation link before logging in.";
+        }
+
+        form.reset();
+
+      } catch (error) {
+        message.textContent = "Registration failed: " + error.message;
+      } finally {
+        button.disabled = false;
+        button.textContent = "Create Account";
+      }
+    });
+  </script>
 </body>
 </html>
