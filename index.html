@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyVTU - Home</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fc;
+  color: #17233b;
+}
+
+header {
+  background: #0757d9;
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  margin-left: 10px;
+}
+
+.hero {
+  background: #0757d9;
+  color: white;
+  text-align: center;
+  padding: 45px 20px;
+}
+
+.hero h1 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.btn {
+  display: inline-block;
+  background: white;
+  color: #0757d9;
+  padding: 13px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 22px;
+}
+
+.wallet {
+  background: white;
+  padding: 23px;
+  border-radius: 14px;
+  margin-bottom: 30px;
+  box-shadow: 0 3px 12px #0000000d;
+}
+
+.wallet h2 {
+  color: #0757d9;
+  font-size: 29px;
+  margin: 12px 0;
+}
+
+.section-title {
+  margin-bottom: 18px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.service {
+  background: white;
+  padding: 25px 12px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 3px 12px #0000000d;
+}
+
+.service .icon {
+  font-size: 34px;
+}
+
+.service h3 {
+  margin: 12px 0 7px;
+  font-size: 16px;
+}
+
+.service p {
+  color: #777;
+  font-size: 12px;
+}
+
+.service a {
+  text-decoration: none;
+  color: inherit;
+}
+
+footer {
+  background: #102b50;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 35px;
+  font-size: 13px;
+}
+
+@media(min-width: 650px) {
+  .services {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">EasyVTU</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Welcome to EasyVTU</h1>
+  <p>
+    Buy Airtime, Data and pay your bills
+    easily, quickly and conveniently.
+  </p>
+  <a href="#services" class="btn">Explore Services</a>
+</section>
+
+<main class="container">
+
+  <section class="wallet">
+    <p>Demo Wallet Balance</p>
+    <h2>₦0.00</h2>
+    <p>Your wallet dashboard will be available after registration.</p>
+  </section>
+
+  <h2 class="section-title" id="services">
+    Our Services
+  </h2>
+
+  <div class="services">
+
+    <div class="service">
+      <a href="#services">
+        <div class="icon">📱</div>
+        <h3>Airtime</h3>
+        <p>MTN, Airtel, Glo, 9mobile</p>
+      </a>
+    </div>
+
+    <div class="service">
+      <a href="#services">
+        <div class="icon">🌐</div>
+        <h3>Data</h3>
+        <p>Affordable data bundles</p>
+      </a>
+    </div>
+
+    <div class="service">
+      <a href="#services">
+        <div class="icon">⚡</div>
+        <h3>Electricity</h3>
+        <p>Pay electricity bills</p>
+      </a>
+    </div>
+
+    <div class="service">
+      <a href="#services">
+        <div class="icon">📺</div>
+        <h3>Cable TV</h3>
+        <p>TV subscription payments</p>
+      </a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 EasyVTU</p>
+  <p>Your trusted VTU platform.</p>
+</footer>
+
+</body>
+</html>
