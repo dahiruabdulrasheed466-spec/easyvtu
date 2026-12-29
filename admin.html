@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EasyVTU Admin Dashboard</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5fb;
+      color: #172b4d;
+    }
+
+    header {
+      background: #0756c9;
+      color: white;
+      padding: 20px;
+    }
+
+    header h2 { margin: 0; }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .notice {
+      padding: 12px;
+      background: #fff3cd;
+      color: #765600;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #0000000d;
+    }
+
+    .card p {
+      color: #65758b;
+      margin-bottom: 8px;
+    }
+
+    .card h2 {
+      color: #0756c9;
+      margin: 0;
+    }
+
+    .section {
+      background: white;
+      padding: 20px;
+      margin-top: 22px;
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 500px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    th { color: #0756c9; }
+
+    .status {
+      color: #9a6500;
+      font-weight: bold;
+    }
+
+    .links a {
+      display: inline-block;
+      margin: 8px 8px 8px 0;
+      padding: 12px 15px;
+      background: #0756c9;
+      color: white;
+      border-radius: 7px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>EasyVTU Admin</h2>
+  <p>Platform Management Dashboard</p>
+</header>
+
+<div class="container">
+
+  <div class="notice">
+    DEMO ADMIN: These figures and records are sample data.
+    This dashboard is not connected to real customer accounts.
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <p>Total Customers</p>
+      <h2>120</h2>
+    </div>
+
+    <div class="card">
+      <p>Transactions</p>
+      <h2>350</h2>
+    </div>
+
+    <div class="card">
+      <p>Demo Revenue</p>
+      <h2>₦250,000</h2>
+    </div>
+
+    <div class="card">
+      <p>Pending Orders</p>
+      <h2>12</h2>
+    </div>
+
+  </div>
+
+  <div class="section">
+    <h3>Recent Transactions</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Service</th>
+          <th>Amount</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Customer 001</td>
+          <td>Airtime</td>
+          <td>₦1,000</td>
+          <td class="status">Demo</td>
+        </tr>
+
+        <tr>
+          <td>Customer 002</td>
+          <td>Data</td>
+          <td>₦2,000</td>
+          <td class="status">Demo</td>
+        </tr>
+
+        <tr>
+          <td>Customer 003</td>
+          <td>Electricity</td>
+          <td>₦5,000</td>
+          <td class="status">Demo</td>
+        </tr>
+
+        <tr>
+          <td>Customer 004</td>
+          <td>Cable TV</td>
+          <td>₦3,500</td>
+          <td class="status">Demo</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h3>Management Sections</h3>
+
+    <div class="links">
+      <a href="dashboard.html">Customer Dashboard</a>
+      <a href="index.html">Homepage</a>
+      <a href="airtime.html">Airtime</a>
+      <a href="data.html">Data</a>
+      <a href="electricity.html">Electricity</a>
+      <a href="cable.html">Cable TV</a>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
