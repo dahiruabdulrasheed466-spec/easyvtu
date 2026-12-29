@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EasyVTU - Buy Data</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f6fc;
+ color:#17233b;
+}
+header{
+ background:#0757d9;
+ color:white;
+ padding:20px;
+ font-size:24px;
+ font-weight:bold;
+}
+.container{
+ max-width:480px;
+ margin:30px auto;
+ padding:20px;
+}
+.card{
+ background:white;
+ padding:25px;
+ border-radius:15px;
+ box-shadow:0 3px 15px #0001;
+}
+h2{margin-top:0}
+label{
+ display:block;
+ margin:18px 0 8px;
+ font-weight:bold;
+}
+input,select{
+ width:100%;
+ padding:14px;
+ border:1px solid #ddd;
+ border-radius:8px;
+ font-size:16px;
+ background:white;
+}
+.plan{
+ padding:14px;
+ border:1px solid #ddd;
+ border-radius:9px;
+ margin-top:10px;
+ cursor:pointer;
+}
+.plan.selected{
+ border:2px solid #0757d9;
+ background:#edf4ff;
+}
+.plan strong{
+ color:#0757d9;
+}
+.notice{
+ background:#fff4d6;
+ color:#745300;
+ padding:12px;
+ border-radius:8px;
+ font-size:13px;
+ line-height:1.5;
+}
+button.submit{
+ width:100%;
+ padding:15px;
+ margin-top:25px;
+ border:0;
+ border-radius:8px;
+ background:#0757d9;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+}
+.back{
+ display:block;
+ text-align:center;
+ margin-top:20px;
+ color:#0757d9;
+ text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>EasyVTU</header>
+
+<div class="container">
+<div class="card">
+
+<h2>Buy Data</h2>
+<p>Choose your network and data bundle.</p>
+
+<div class="notice">
+Demo mode only. Prices and plans are examples.
+No real data purchase will occur.
+</div>
+
+<form id="dataForm">
+
+<label>Select Network</label>
+<select id="network" required>
+<option value="">Choose Network</option>
+<option value="MTN">MTN</option>
+<option value="Airtel">Airtel</option>
+<option value="Glo">Glo</option>
+<option value="9mobile">9mobile</option>
+</select>
+
+<label>Phone Number</label>
+<input
+ type="tel"
+ id="phone"
+ placeholder="08012345678"
+ inputmode="numeric"
+ pattern="[0-9]{11}"
+ maxlength="11"
+ required
+>
+
+<label>Select Data Plan</label>
+
+<div id="plans">
+<p>Select a network to view demo plans.</p>
+</div>
+
+<input type="hidden" id="selectedPlan">
+
+<button class="submit" type="submit">
+Preview Data Order
+</button>
+
+</form>
+
+<a href="dashboard.html" class="back">
+← Back to Dashboard
+</a>
+
+</div>
+</div>
+
+<script>
+
+const dataPlans = {
+
+ MTN:[
+  {name:"500MB - 30 Days",price:500},
+  {name:"1GB - 30 Days",price:800},
+  {name:"2GB - 30 Days",price:1500},
+  {name:"5GB - 30 Days",price:3500}
+ ],
+
+ Airtel:[
+  {name:"500MB - 30 Days",price:500},
+  {name:"1GB - 30 Days",price:800},
+  {name:"2GB - 30 Days",price:1500},
+  {name:"5GB - 30 Days",price:3500}
+ ],
+
+ Glo:[
+  {name:"500MB - 30 Days",price:450},
+  {name:"1GB - 30 Days",price:750},
+  {name:"2GB - 30 Days",price:1400},
+  {name:"5GB - 30 Days",price:3300}
+ ],
+
+ "9mobile":[
+  {name:"500MB - 30 Days",price:500},
+  {name:"1GB - 30 Days",price:900},
+  {name:"2GB - 30 Days",price:1600},
+  {name:"5GB - 30 Days",price:3800}
+ ]
+
+};
+
+let chosenPlan = null;
+
+document.getElementById("network")
+.addEventListener("change",function(){
+
+ const network=this.value;
+ const container=document.getElementById("plans");
+
+ chosenPlan=null;
+ document.getElementById("selectedPlan").value="";
+
+ if(!network){
+  container.innerHTML="<p>Select a network first.</p>";
+  return;
+ }
+
+ container.innerHTML="";
+
+ dataPlans[network].forEach(function(plan){
+
+  const item=document.createElement("div");
+  item.className="plan";
+
+  const name=document.createElement("strong");
+  name.textContent=plan.name;
+
+  const price=document.createElement("p");
+  price.textContent="₦"+plan.price.toLocaleString("en-NG");
+
+  item.appendChild(name);
+  item.appendChild(price);
+
+  item.addEventListener("click",function(){
+
+   document.querySelectorAll(".plan")
+   .forEach(p=>p.classList.remove("selected"));
+
+   item.classList.add("selected");
+
+   chosenPlan=plan;
+
+   document.getElementById("selectedPlan")
+   .value=plan.name;
+
+  });
+
+  container.appendChild(item);
+
+ });
+
+});
+
+document.getElementById("dataForm")
+.addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ const network=document.getElementById("network").value;
+ const phone=document.getElementById("phone").value;
+
+ if(!/^[0-9]{11}$/.test(phone)){
+  alert("Enter a valid 11-digit phone number.");
+  return;
+ }
+
+ if(!chosenPlan){
+  alert("Please select a data plan.");
+  return;
+ }
+
+ alert(
+  "DEMO DATA ORDER\n\n"+
+  "Network: "+network+
+  "\nPhone: "+phone+
+  "\nPlan: "+chosenPlan.name+
+  "\nPrice: ₦"+chosenPlan.price.toLocaleString("en-NG")+
+  "\n\nNo real data has been purchased."
+ );
+
+});
+
+</script>
+
+</body>
+</html>
