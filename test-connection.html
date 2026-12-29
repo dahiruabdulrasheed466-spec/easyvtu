@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EasyVTU Connection Test</title>
+</head>
+<body>
+  <h2>EasyVTU Supabase Test</h2>
+  <p id="status">Testing connection...</p>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+
+  <script>
+    async function testConnection() {
+      const status = document.getElementById("status");
+
+      try {
+        const { error } = await supabaseClient.auth.getSession();
+
+        if (error) throw error;
+
+        status.textContent = "Connection successful!";
+      } catch (error) {
+        status.textContent = "Connection failed: " + error.message;
+      }
+    }
+
+    testConnection();
+  </script>
+</body>
+</html>
