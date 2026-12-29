@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EasyVTU - Buy Airtime</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f6fc;
+ color:#17233b;
+}
+header{
+ background:#0757d9;
+ color:white;
+ padding:20px;
+ font-size:23px;
+ font-weight:bold;
+}
+.container{
+ max-width:480px;
+ margin:30px auto;
+ padding:20px;
+}
+.card{
+ background:white;
+ padding:25px;
+ border-radius:15px;
+ box-shadow:0 3px 15px #0001;
+}
+h2{margin-top:0}
+label{
+ display:block;
+ font-weight:bold;
+ margin:18px 0 8px;
+}
+select,input{
+ width:100%;
+ padding:14px;
+ border:1px solid #ddd;
+ border-radius:8px;
+ font-size:16px;
+ background:white;
+}
+.amounts{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin-top:12px;
+}
+.amounts button{
+ padding:13px 5px;
+ border:1px solid #0757d9;
+ color:#0757d9;
+ background:white;
+ border-radius:8px;
+ font-weight:bold;
+}
+.amounts button.active{
+ background:#0757d9;
+ color:white;
+}
+button.submit{
+ width:100%;
+ padding:15px;
+ margin-top:25px;
+ border:0;
+ border-radius:8px;
+ background:#0757d9;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+}
+.notice{
+ background:#fff4d6;
+ color:#745300;
+ padding:12px;
+ border-radius:8px;
+ font-size:13px;
+ line-height:1.5;
+}
+.back{
+ display:block;
+ text-align:center;
+ margin-top:20px;
+ color:#0757d9;
+ text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>EasyVTU</header>
+
+<div class="container">
+<div class="card">
+
+<h2>Buy Airtime</h2>
+<p>Recharge any supported network.</p>
+
+<div class="notice">
+Demo mode: No real airtime will be purchased.
+Wallet and VTU API are not connected yet.
+</div>
+
+<form id="airtimeForm">
+
+<label>Select Network</label>
+<select id="network" required>
+<option value="">Choose network</option>
+<option value="MTN">MTN</option>
+<option value="Airtel">Airtel</option>
+<option value="Glo">Glo</option>
+<option value="9mobile">9mobile</option>
+</select>
+
+<label>Phone Number</label>
+<input
+ type="tel"
+ id="phone"
+ placeholder="08012345678"
+ inputmode="numeric"
+ pattern="[0-9]{11}"
+ maxlength="11"
+ required
+>
+
+<label>Enter Amount (₦)</label>
+<input
+ type="number"
+ id="amount"
+ placeholder="Enter amount"
+ min="50"
+ max="50000"
+ required
+>
+
+<div class="amounts">
+<button type="button" onclick="chooseAmount(100,this)">₦100</button>
+<button type="button" onclick="chooseAmount(200,this)">₦200</button>
+<button type="button" onclick="chooseAmount(500,this)">₦500</button>
+<button type="button" onclick="chooseAmount(1000,this)">₦1,000</button>
+<button type="button" onclick="chooseAmount(2000,this)">₦2,000</button>
+<button type="button" onclick="chooseAmount(5000,this)">₦5,000</button>
+</div>
+
+<button class="submit" type="submit">
+Preview Airtime Order
+</button>
+
+</form>
+
+<a href="dashboard.html" class="back">
+← Back to Dashboard
+</a>
+
+</div>
+</div>
+
+<script>
+function chooseAmount(value,button){
+ document.getElementById("amount").value=value;
+
+ document.querySelectorAll(".amounts button")
+ .forEach(b=>b.classList.remove("active"));
+
+ button.classList.add("active");
+}
+
+document.getElementById("airtimeForm")
+.addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ const network=document.getElementById("network").value;
+ const phone=document.getElementById("phone").value;
+ const amount=Number(document.getElementById("amount").value);
+
+ if(!network || !/^[0-9]{11}$/.test(phone)){
+  alert("Please enter a valid 11-digit phone number and network.");
+  return;
+ }
+
+ if(amount<50 || amount>50000){
+  alert("Enter an amount between ₦50 and ₦50,000.");
+  return;
+ }
+
+ alert(
+  "DEMO ORDER PREVIEW\n\n"+
+  "Network: "+network+
+  "\nPhone: "+phone+
+  "\nAmount: ₦"+amount.toLocaleString("en-NG")+
+  "\n\nNo purchase has been made."
+ );
+});
+</script>
+
+</body>
+</html>
