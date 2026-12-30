@@ -3,160 +3,148 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EasyVTU Dashboard</title>
-
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f3f6fc;
- color:#17233b;
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5fb;
+  color: #172b4d;
+  margin: 0;
+  padding: 20px;
 }
-header{
- background:#0757d9;
- color:white;
- padding:20px;
- display:flex;
- justify-content:space-between;
- align-items:center;
+.container {
+  max-width: 600px;
+  margin: 25px auto;
 }
-.logo{font-size:24px;font-weight:bold}
-header a{color:white;text-decoration:none}
-.container{padding:20px;max-width:850px;margin:auto}
-.welcome{margin-bottom:20px}
-.wallet{
- background:linear-gradient(120deg,#0757d9,#2785f5);
- color:white;
- padding:25px;
- border-radius:15px;
- margin-bottom:25px;
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 12px #00000010;
 }
-.wallet h1{font-size:32px;margin:12px 0}
-.wallet button{
- background:white;
- color:#0757d9;
- border:0;
- padding:12px 20px;
- border-radius:7px;
- font-weight:bold;
+h2 { color: #0756c9; }
+.balance {
+  font-size: 30px;
+  font-weight: bold;
+  color: #0756c9;
 }
-h3{margin-bottom:15px}
-.services{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:14px;
+button {
+  background: #0756c9;
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 7px;
+  cursor: pointer;
 }
-.service{
- background:white;
- padding:22px 10px;
- text-align:center;
- border-radius:12px;
- box-shadow:0 3px 10px #0000000d;
-}
-.service a{
- text-decoration:none;
- color:inherit;
-}
-.icon{font-size:32px}
-.service h4{margin:10px 0 5px}
-.transactions{
- background:white;
- padding:20px;
- margin-top:25px;
- border-radius:12px;
-}
-.empty{
- text-align:center;
- color:#888;
- padding:25px 5px;
-}
-footer{
- text-align:center;
- padding:20px;
- color:#777;
-}
-@media(min-width:650px){
- .services{grid-template-columns:repeat(4,1fr)}
-}
+#message { overflow-wrap: anywhere; }
 </style>
 </head>
-
 <body>
+<div class="container">
 
-<header>
- <div class="logo">EasyVTU</div>
- <a href="login.html">Logout</a>
-</header>
+<div class="card">
+<h2>Customer Dashboard</h2>
+<p>Welcome to EasyVTU!</p>
+<p id="customerName">Loading customer...</p>
+<p id="customerEmail"></p>
+</div>
 
-<main class="container">
+<div class="card">
+<h3>My Wallet Balance</h3>
+<div class="balance" id="walletBalance">Loading...</div>
+<p id="message" role="status"></p>
+</div>
 
- <div class="welcome">
-  <h2>Customer Dashboard</h2>
-  <p>Welcome to your EasyVTU dashboard.</p>
- </div>
+<div class="card">
+<h3>Quick Services</h3>
+<p><a href="airtime.html">Buy Airtime</a></p>
+<p><a href="data.html">Buy Data</a></p>
+<p><a href="electricity.html">Pay Electricity</a></p>
+<p><a href="cable.html">Cable TV</a></p>
+</div>
 
- <section class="wallet">
-  <p>Demo Wallet Balance</p>
-  <h1>₦0.00</h1>
-  <p>Your wallet is not connected yet.</p>
-  <button onclick="alert('Wallet funding will be available after backend integration.')">
-   Fund Wallet
-  </button>
- </section>
+<button id="logoutButton">Logout</button>
+</div>
 
- <h3>Our Services</h3>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script>
+async function loadDashboard() {
+  const nameEl = document.getElementById("customerName");
+  const emailEl = document.getElementById("customerEmail");
+  const balanceEl = document.getElementById("walletBalance");
+  const messageEl = document.getElementById("message");
 
- <div class="services">
+  try {
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
 
-  <div class="service">
-   <a href="airtime.html">
-    <div class="icon">📱</div>
-    <h4>Buy Airtime</h4>
-    <p>Recharge your line</p>
-   </a>
-  </div>
+    if (sessionError) throw sessionError;
 
-  <div class="service">
-   <a href="data.html">
-    <div class="icon">🌐</div>
-    <h4>Buy Data</h4>
-    <p>Internet bundles</p>
-   </a>
-  </div>
+    const user = sessionData.session?.user;
 
-  <div class="service">
-   <a href="electricity.html">
-    <div class="icon">⚡</div>
-    <h4>Electricity</h4>
-    <p>Pay your bills</p>
-   </a>
-  </div>
+    if (!user) {
+      window.location.href = "login.html";
+      return;
+    }
 
-  <div class="service">
-   <a href="cable.html">
-    <div class="icon">📺</div>
-    <h4>Cable TV</h4>
-    <p>TV subscriptions</p>
-   </a>
-  </div>
+    emailEl.textContent = "Email: " + user.email;
 
- </div>
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from("profiles")
+        .select("full_name")
+        .eq("id", user.id)
+        .maybeSingle();
 
- <section class="transactions">
-  <h3>Recent Transactions</h3>
-  <div class="empty">
-   <p>No transactions yet.</p>
-   <p>Your transactions will appear here.</p>
-  </div>
- </section>
+    if (profileError) throw profileError;
 
-</main>
+    nameEl.textContent =
+      "Name: " + (profile?.full_name || "Customer");
 
-<footer>
- © 2026 EasyVTU. All rights reserved.
-</footer>
+    const { data: wallet, error: walletError } =
+      await supabaseClient
+        .from("wallets")
+        .select("balance")
+        .eq("user_id", user.id)
+        .maybeSingle();
 
+    if (walletError) throw walletError;
+
+    if (!wallet) {
+      balanceEl.textContent = "Not available";
+      messageEl.textContent = "Wallet record not found.";
+      return;
+    }
+
+    balanceEl.textContent =
+      "₦" + Number(wallet.balance).toLocaleString("en-NG", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+  } catch (error) {
+    messageEl.textContent = "Error: " + error.message;
+    balanceEl.textContent = "Unable to load";
+  }
+}
+
+document.getElementById("logoutButton")
+.addEventListener("click", async function() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert("Logout failed: " + error.message);
+    return;
+  }
+
+  window.location.href = "login.html";
+});
+
+loadDashboard();
+</script>
 </body>
 </html>
