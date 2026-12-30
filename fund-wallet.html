@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyVTU Wallet Funding</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5fb;
+  margin: 0;
+  padding: 20px;
+  color: #172b4d;
+}
+.container {
+  max-width: 450px;
+  margin: 35px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px #00000012;
+}
+h2 { color: #0756c9; text-align: center; }
+label { display: block; margin: 18px 0 7px; font-weight: bold; }
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccd5e0;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  background: #0756c9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+}
+.note {
+  background: #fff5d9;
+  padding: 12px;
+  border-radius: 8px;
+  line-height: 1.5;
+  font-size: 14px;
+}
+#message { line-height: 1.5; overflow-wrap: anywhere; }
+a { color: #0756c9; }
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Fund My Wallet</h2>
+
+<p>Enter the amount you want to add to your EasyVTU wallet.</p>
+
+<label for="amount">Amount (₦)</label>
+<input
+  type="number"
+  id="amount"
+  min="100"
+  max="1000000"
+  step="1"
+  placeholder="Enter amount"
+  required
+>
+
+<button id="continueButton">Continue</button>
+
+<p id="message" role="status"></p>
+
+<div class="note">
+<strong>Important:</strong> This is currently a demo funding page.
+No payment will be collected and your wallet balance will not change.
+</div>
+
+<p><a href="dashboard.html">Back to Dashboard</a></p>
+</div>
+
+<script>
+document.getElementById("continueButton")
+.addEventListener("click", function() {
+  const amount = Number(document.getElementById("amount").value);
+  const message = document.getElementById("message");
+
+  if (!Number.isFinite(amount) || amount < 100 || amount > 1000000) {
+    message.textContent = "Please enter an amount between ₦100 and ₦1,000,000.";
+    return;
+  }
+
+  message.textContent =
+    "Demo only: ₦" + amount.toLocaleString("en-NG") +
+    " selected. Payment is not yet connected.";
+});
+</script>
+</body>
+</html>
