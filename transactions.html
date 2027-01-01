@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyVTU Transaction History</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5fb;
+  color: #172b4d;
+  margin: 0;
+  padding: 20px;
+}
+.container {
+  max-width: 600px;
+  margin: 25px auto;
+}
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 12px #00000010;
+}
+h2 { color: #0756c9; }
+.transaction {
+  border-bottom: 1px solid #e5eaf0;
+  padding: 14px 0;
+}
+.transaction:last-child { border-bottom: none; }
+.status { font-weight: bold; }
+.success { color: green; }
+.pending { color: #b77900; }
+.failed { color: #c62828; }
+a { color: #0756c9; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<div class="card">
+<h2>Transaction History</h2>
+<p id="customerEmail">Loading account...</p>
+<p id="message" role="status"></p>
+</div>
+
+<div class="card">
+<h3>My Transactions</h3>
+<div id="transactions">Loading transactions...</div>
+</div>
+
+<p><a href="dashboard.html">← Back to Dashboard</a></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+async function loadTransactions() {
+  const output = document.getElementById("transactions");
+  const email = document.getElementById("customerEmail");
+  const message = document.getElementById("message");
+
+  try {
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    const user = sessionData.session?.user;
+
+    if (!user) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    email.textContent = "Account: " + user.email;
+
+    const { data, error } = await supabaseClient
+      .from("transactions")
+      .select("service_type, amount, status, reference, created_at")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      output.textContent = "No transactions yet.";
+      return;
+    }
+
+    output.innerHTML = "";
+
+    data.forEach(function(item) {
+      const entry = document.createElement("div");
+      entry.className = "transaction";
+
+      const title = document.createElement("strong");
+      title.textContent =
+        item.service_type.charAt(0).toUpperCase() +
+        item.service_type.slice(1);
+
+      const amount = document.createElement("p");
+      amount.textContent =
+        "Amount: ₦" + Number(item.amount).toLocaleString("en-NG", {
+          minimumFractionDigits: 2
+        });
+
+      const status = document.createElement("p");
+      status.className = "status " + item.status;
+      status.textContent = "Status: " + item.status;
+
+      const date = document.createElement("small");
+      date.textContent = new Date(item.created_at).toLocaleString();
+
+      entry.append(title, amount, status, date);
+      output.appendChild(entry);
+    });
+
+  } catch (error) {
+    output.textContent = "Unable to load transactions.";
+    message.textContent = error.message;
+  }
+}
+
+loadTransactions();
+</script>
+</body>
+</html>
