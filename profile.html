@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyVTU Customer Profile</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5fb;
+  color: #172b4d;
+  margin: 0;
+  padding: 20px;
+}
+.container {
+  max-width: 500px;
+  margin: 30px auto;
+}
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #00000010;
+}
+h2 { color: #0756c9; }
+.info {
+  padding: 13px 0;
+  border-bottom: 1px solid #e5eaf0;
+  overflow-wrap: anywhere;
+}
+.label {
+  color: #667085;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+.value { font-weight: bold; }
+#message { line-height: 1.5; }
+a { color: #0756c9; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<div class="card">
+<h2>My Profile</h2>
+<p id="message">Loading profile...</p>
+
+<div class="info">
+<div class="label">Full Name</div>
+<div class="value" id="fullName">Loading...</div>
+</div>
+
+<div class="info">
+<div class="label">Email Address</div>
+<div class="value" id="email">Loading...</div>
+</div>
+
+<div class="info">
+<div class="label">Phone Number</div>
+<div class="value" id="phone">Loading...</div>
+</div>
+
+<div class="info">
+<div class="label">Account Created</div>
+<div class="value" id="createdAt">Loading...</div>
+</div>
+
+<p><a href="dashboard.html">← Back to Dashboard</a></p>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+async function loadProfile() {
+  const message = document.getElementById("message");
+
+  try {
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    const user = sessionData.session?.user;
+
+    if (!user) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    document.getElementById("email").textContent =
+      user.email || "Not available";
+
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from("profiles")
+        .select("full_name, phone, created_at")
+        .eq("id", user.id)
+        .maybeSingle();
+
+    if (profileError) throw profileError;
+
+    document.getElementById("fullName").textContent =
+      profile?.full_name || "Not provided";
+
+    document.getElementById("phone").textContent =
+      profile?.phone || "Not provided";
+
+    document.getElementById("createdAt").textContent =
+      profile?.created_at
+        ? new Date(profile.created_at).toLocaleDateString()
+        : new Date(user.created_at).toLocaleDateString();
+
+    message.textContent = "Your account information.";
+
+  } catch (error) {
+    message.textContent = "Unable to load profile: " + error.message;
+  }
+}
+
+loadProfile();
+</script>
+</body>
+</html>
